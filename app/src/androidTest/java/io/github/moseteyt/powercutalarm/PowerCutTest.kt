@@ -39,6 +39,7 @@ class PowerCutTest {
         if (Build.VERSION.SDK_INT >= 33) shell("pm grant ${context.packageName} android.permission.POST_NOTIFICATIONS")
         shell("pm grant ${context.packageName} android.permission.SEND_SMS")
         shell("dumpsys deviceidle whitelist +${context.packageName}")
+        context.getSystemService(NotificationManager::class.java).cancelAll()
         store.prefs.edit().clear().commit()
         store.clearHistory()
     }
@@ -68,7 +69,10 @@ class PowerCutTest {
         waitForText(R.id.status, R.string.status_outage)
         waitFor("the siren") { sirenPlaying() }
         waitFor("the alert") { notices().any { it.id == Notices.ID_ALERT } }
-        waitFor("an answer about the text message") { store.textResult in setOf(TextResult.SENT, TextResult.FAILED) || store.sentAt.isEmpty() }
+        // A phone without coverage tries again after a minute, so give it time for a second try.
+        waitFor("an answer about the text message", seconds = 100) {
+            store.textResult in setOf(TextResult.SENT, TextResult.FAILED) || store.sentAt.isEmpty()
+        }
         assertEquals("one text per alert", if (Texter.canText(context)) 1 else store.sentAt.size, store.sentAt.size)
         assertEquals(View.VISIBLE, activity.findViewById<View>(R.id.food_card).visibility)
         shot("outage")
@@ -109,7 +113,8 @@ class PowerCutTest {
         assertTrue(!sirenPlaying())
 
         shell("svc wifi disable")
-        waitFor("the outage", seconds = 40) { store.state.phase == Phase.OUTAGE }
+        assumeTrue("this emulator did not turn its Wi-Fi off", becomes(seconds = 30) { !onWifi() })
+        waitFor("the outage", seconds = 10) { store.state.phase == Phase.OUTAGE }
         assertTrue(store.state.wifiLost)
         waitFor("the siren") { sirenPlaying() }
     }
@@ -171,13 +176,20 @@ class PowerCutTest {
     }
 
     private fun waitFor(what: String, seconds: Int = 20, condition: () -> Boolean) {
+        if (becomes(seconds, condition)) return
+        throw AssertionError(
+            "Waited $seconds s for $what. State: ${store.state}, texts: ${store.textResult}, " +
+                "on Wi-Fi: ${onWifi()}, coverage: ${shell("dumpsys telephony.registry").lines().firstOrNull { "mServiceState" in it }}",
+        )
+    }
+
+    private fun becomes(seconds: Int, condition: () -> Boolean): Boolean {
         val end = System.currentTimeMillis() + seconds * 1_000
         while (!condition()) {
-            if (System.currentTimeMillis() > end) {
-                throw AssertionError("Waited $seconds s for $what. State: ${store.state}, texts: ${store.textResult}")
-            }
+            if (System.currentTimeMillis() > end) return false
             Thread.sleep(100)
         }
+        return true
     }
 
     private fun sirenPlaying() = context.getSystemService(AudioManager::class.java)
@@ -196,7 +208,7 @@ class PowerCutTest {
             .bufferedReader().use { it.readText() }
 
     private fun shot(name: String) {
-        Thread.sleep(700)
+        Thread.sleep(8_000) // Until the notification that slides in from the top has gone.
         shell("screencap -p $SHOTS/$name.png")
     }
 
