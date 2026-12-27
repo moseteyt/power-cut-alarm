@@ -40,6 +40,7 @@ Si quieres SMS: desde Android 15 están bloqueados en las apps instaladas fuera 
 - **Los SMS necesitan una SIM con saldo y cobertura**, y en un apagón grande también pueden caer las antenas. No hay avisos por Internet.
 - No distingue un diferencial que ha saltado, un cargador roto o un enchufe flojo de un corte en la calle: solo sabe que el cargador se ha quedado sin corriente y si cayó el wifi.
 - Algunos fabricantes paran las apps en segundo plano diga lo que diga el usuario. Si ves huecos en la lista, busca tu modelo en [dontkillmyapp.com](https://dontkillmyapp.com).
+- En Android 8 el sistema pide además el permiso de teléfono: por un fallo, esa versión se niega a mandar SMS sin él. La app no lo usa para nada más.
 - Una SIM con PIN no puede mandar SMS tras un reinicio hasta que alguien lo escriba.
 - Con «No molestar» en silencio total, Android también calla esta alarma.
 - No es una alarma homologada. No le confíes equipos médicos ni nada de lo que dependa una vida.

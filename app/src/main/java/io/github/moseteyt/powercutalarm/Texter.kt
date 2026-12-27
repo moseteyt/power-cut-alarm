@@ -18,8 +18,16 @@ object Texter {
     const val EXTRA_TEXT = "text"
     const val EXTRA_TRY = "try"
 
+    /** Because of a bug, Android 8 refuses to send a text without the phone permission too. */
+    val PERMISSIONS: List<String> =
+        if (Build.VERSION.SDK_INT <= 27) {
+            listOf(Manifest.permission.SEND_SMS, Manifest.permission.READ_PHONE_STATE)
+        } else {
+            listOf(Manifest.permission.SEND_SMS)
+        }
+
     fun allowed(context: Context): Boolean =
-        context.checkSelfPermission(Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED
+        PERMISSIONS.all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
 
     fun canText(context: Context): Boolean =
         context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)

@@ -40,6 +40,7 @@ If you want text messages, Android 15 and later block them for apps installed ou
 - **Texts need a SIM with credit and a working mobile network**, and antennas can also fall in a large blackout. There are no alerts over the Internet.
 - It cannot tell a tripped breaker, a faulty charger or a loose plug from a cut in the street: it only knows that the charger is dead, and whether Wi-Fi dropped.
 - Some manufacturers stop background apps whatever the user says. If the list of cuts has gaps, look your model up at [dontkillmyapp.com](https://dontkillmyapp.com).
+- On Android 8 the system also asks for the phone permission: because of a bug, that version refuses to send texts without it. The app does not use it for anything else.
 - A SIM with a PIN cannot send texts after a restart until somebody types it.
 - With “Do not disturb” in total silence mode, Android also mutes this alarm.
 - It is not a certified alarm. Do not trust it with medical equipment or anything on which a life depends.

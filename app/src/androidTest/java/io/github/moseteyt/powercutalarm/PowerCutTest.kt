@@ -37,7 +37,7 @@ class PowerCutTest {
         shell("dumpsys battery set ac 1")
         shell("dumpsys battery set level 82")
         if (Build.VERSION.SDK_INT >= 33) shell("pm grant ${context.packageName} android.permission.POST_NOTIFICATIONS")
-        shell("pm grant ${context.packageName} android.permission.SEND_SMS")
+        Texter.PERMISSIONS.forEach { shell("pm grant ${context.packageName} $it") }
         shell("dumpsys deviceidle whitelist +${context.packageName}")
         context.getSystemService(NotificationManager::class.java).cancelAll()
         store.prefs.edit().clear().commit()
@@ -73,7 +73,10 @@ class PowerCutTest {
         waitFor("an answer about the text message", seconds = 100) {
             store.textResult in setOf(TextResult.SENT, TextResult.FAILED) || store.sentAt.isEmpty()
         }
-        assertEquals("one text per alert", if (Texter.canText(context)) 1 else store.sentAt.size, store.sentAt.size)
+        if (Texter.canText(context)) {
+            assertEquals("the text left the phone", TextResult.SENT, store.textResult)
+            assertEquals("and only once", 1, store.sentAt.size)
+        }
         assertEquals(View.VISIBLE, activity.findViewById<View>(R.id.food_card).visibility)
         shot("outage")
 

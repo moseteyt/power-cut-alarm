@@ -101,7 +101,7 @@ class MainActivity : Activity(), SharedPreferences.OnSharedPreferenceChangeListe
     private fun askForPermissions(request: Int) {
         val missing = buildList {
             if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
-            if (PhoneNumbers.parse(store.numbers).valid.isNotEmpty() && Texter.canText(this@MainActivity)) add(Manifest.permission.SEND_SMS)
+            if (PhoneNumbers.parse(store.numbers).valid.isNotEmpty() && Texter.canText(this@MainActivity)) addAll(Texter.PERMISSIONS)
         }.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
         if (missing.isEmpty()) proceed(request) else requestPermissions(missing.toTypedArray(), request)
     }
@@ -109,10 +109,10 @@ class MainActivity : Activity(), SharedPreferences.OnSharedPreferenceChangeListe
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         val textsRefused = permissions.indices.any {
-            permissions[it] == Manifest.permission.SEND_SMS && grantResults.getOrNull(it) != PackageManager.PERMISSION_GRANTED
+            permissions[it] in Texter.PERMISSIONS && grantResults.getOrNull(it) != PackageManager.PERMISSION_GRANTED
         }
         // From Android 15, apps installed outside a store need one more step to send texts.
-        if (textsRefused && !shouldShowRequestPermissionRationale(Manifest.permission.SEND_SMS)) explainTexts()
+        if (textsRefused && Texter.PERMISSIONS.none(::shouldShowRequestPermissionRationale)) explainTexts()
         proceed(requestCode)
     }
 
@@ -216,7 +216,7 @@ class MainActivity : Activity(), SharedPreferences.OnSharedPreferenceChangeListe
             problem(R.string.check_battery) { allowInBackground() }
         }
         if (parsed.valid.isNotEmpty() && Texter.canText(this) && !Texter.allowed(this)) {
-            problem(R.string.check_texts) { requestPermissions(arrayOf(Manifest.permission.SEND_SMS), REQUEST_FIX) }
+            problem(R.string.check_texts) { requestPermissions(Texter.PERMISSIONS.toTypedArray(), REQUEST_FIX) }
         }
         show(R.id.checks_card, list.childCount > 0)
 
