@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Alarma de corte de luz</string>
+
+    <string name="status_off">Sin vigilar</string>
+    <string name="status_waiting">Enchufa el cargador</string>
+    <string name="status_mains">Hay luz</string>
+    <string name="status_pending">El cargador se ha quedado sin corriente</string>
+    <string name="status_unplugged">Seguramente solo se ha desenchufado</string>
+    <string name="status_outage">Corte de luz</string>
+    <string name="status_returning">Está volviendo la luz</string>
+
+    <string name="detail_off">Deja este móvil enchufado en el sitio que quieras vigilar y pulsa Empezar.</string>
+    <string name="detail_waiting">La vigilancia empieza sola en cuanto el móvil esté cargando.</string>
+    <string name="detail_mains">Te avisará si se va. Deja el móvil enchufado; la pantalla puede estar apagada.</string>
+    <string name="detail_unplugged">El wifi sigue encendido. Si también se cae, sonará la alarma.</string>
+    <string name="detail_returning">Espera medio minuto para asegurarse de que se queda.</string>
+    <string name="detail_outage">Desde %1$s. Lleva %2$s sin luz.</string>
+
+    <string name="start">Empezar a vigilar</string>
+    <string name="stop">Dejar de vigilar</string>
+    <string name="stop_sound">Parar el sonido</string>
+    <string name="stop_during_outage">Todavía no ha vuelto la luz. Si lo paras ahora, nadie recibirá el aviso cuando vuelva.</string>
+
+    <string name="food_title">Comida de la nevera</string>
+    <string name="food_fridge">Nevera cerrada: %1$s</string>
+    <string name="food_half">Congelador cerrado, a medias: %1$s</string>
+    <string name="food_full">Congelador cerrado y lleno: %1$s</string>
+    <string name="food_until">segura hasta %1$s</string>
+    <string name="food_passed">límite superado a las %1$s</string>
+    <string name="food_note">Solo si no se abren las puertas: 4, 24 y 48 horas, según la agencia española de seguridad alimentaria (AESAN). No te fíes del aspecto ni del olor.</string>
+    <string name="food_source">Leer las recomendaciones oficiales</string>
+    <string name="food_url">https://www.aesan.gob.es/AECOSAN/web/noticias_y_actualizaciones/noticias/2025/alimentos_refrigerados.htm</string>
+
+    <string name="checks_title">Arregla esto antes</string>
+    <string name="check_notifications">Las notificaciones están desactivadas y no verías el aviso.</string>
+    <string name="check_battery">El ahorro de batería puede parar la vigilancia al cabo de un rato. Permite que la app funcione en segundo plano.</string>
+    <string name="check_texts">Has puesto teléfonos, pero la app no tiene permiso para enviar SMS.</string>
+    <string name="fix">Arreglar</string>
+
+    <string name="alert_title">La alarma</string>
+    <string name="delay">Avísame después de</string>
+    <string-array name="delay_names">
+        <item>Al momento</item>
+        <item>30 segundos sin luz</item>
+        <item>1 minuto sin luz</item>
+        <item>2 minutos sin luz</item>
+        <item>5 minutos sin luz</item>
+        <item>10 minutos sin luz</item>
+    </string-array>
+    <string name="sound">Sonido</string>
+    <string-array name="sound_names">
+        <item>Sirena a todo volumen</item>
+        <item>Sirena al volumen de las alarmas del móvil</item>
+        <item>Sin sonido, solo vibrar</item>
+    </string-array>
+    <string name="wifi">Avisar solo si también se cae el wifi</string>
+    <string name="wifi_help">Evita falsas alarmas cuando alguien desenchufa el móvil. Déjalo desactivado si tu router tiene batería propia. Si no hay wifi, la alarma suena igualmente.</string>
+    <string name="test">Probarlo ahora</string>
+    <string name="test_title">Esto es una prueba</string>
+    <string name="test_text">En un corte de luz de verdad, el aviso será así.</string>
+
+    <string name="texts_title">Mensajes SMS</string>
+    <string name="texts_help">Opcional. El móvil necesita una tarjeta SIM, y tu operador puede cobrar cada SMS.</string>
+    <string name="numbers">A quién avisar</string>
+    <string name="numbers_hint">Un teléfono en cada línea</string>
+    <string name="numbers_help">Hasta 5 teléfonos. No se admiten números de emergencias ni números cortos.</string>
+    <string name="numbers_rejected">Estos no se usarán: %1$s</string>
+    <string name="no_telephony">Este aparato no puede enviar SMS: solo hará sonar la alarma.</string>
+    <string name="place">Nombre de este sitio</string>
+    <string name="place_hint">Casa, tienda, huerto…</string>
+    <string name="place_default">casa</string>
+    <string name="tell_back">Avisar también cuando vuelva la luz</string>
+    <string name="texts_blocked_title">Los SMS están bloqueados</string>
+    <string name="texts_blocked">Android bloquea los SMS de las apps instaladas fuera de una tienda hasta que tú lo permites. Abre los ajustes de esta app, toca los tres puntos de arriba, elige «Permitir ajustes restringidos» y después permite SMS en Permisos.</string>
+    <string name="open_settings">Abrir ajustes</string>
+    <string name="not_now">Ahora no</string>
+    <string name="text_sending">Enviando el SMS…</string>
+    <string name="text_sent">Último SMS enviado: %1$s.</string>
+    <string name="text_failed">No se pudo enviar el último SMS (%1$s). Revisa la cobertura, el saldo y el número.</string>
+    <string name="text_not_allowed">No se envió ningún SMS (%1$s): la app no tiene permiso.</string>
+    <string name="text_capped">No se enviarán más SMS por ahora: ya van %1$d avisos en 24 horas.</string>
+
+    <!-- SMS. Hasta 160 letras sencillas cuentan como uno solo. -->
+    <string name="sms_cut">Corte de luz (%1$s) desde %2$s. Batería del móvil: %3$s%%.</string>
+    <string name="sms_wifi_on">El wifi sigue encendido: puede que solo se haya desenchufado.</string>
+    <string name="sms_back">Ha vuelto la luz (%1$s). Ha faltado %2$s.</string>
+    <string name="sms_back_unsure">Ha vuelto la luz (%1$s). Ha faltado %2$s como mucho: el móvil también se apagó.</string>
+    <string name="sms_low">Sigue sin luz (%1$s) tras %2$s y a este móvil le queda %3$s%% de batería. Quizá no pueda avisarte cuando vuelva.</string>
+    <string name="sms_test">Prueba de Alarma de corte de luz (%1$s). Si lees esto, los SMS funcionan.</string>
+
+    <string name="since">Desde %1$s</string>
+    <string name="it_lasted">Ha faltado %1$s.</string>
+    <string name="power_is_back">Ha vuelto la luz</string>
+    <string name="check_fridge">Son más de 4 horas: revisa la nevera.</string>
+
+    <string name="history_title">Cortes de luz hasta ahora</string>
+    <string name="history_empty">Ninguno todavía. Aquí quedará apuntado cada uno, con su fecha y su duración.</string>
+    <string name="at_most">hasta %1$s</string>
+    <string name="wifi_lost">el wifi también se cayó</string>
+    <string name="wifi_stayed">el wifi siguió encendido</string>
+    <string name="wifi_unknown">sin wifi con que comparar</string>
+    <string name="battery_range">batería %1$d %% → %2$d %%</string>
+    <string name="no_alert">no se avisó</string>
+    <string name="save_csv">Guardar como hoja de cálculo (CSV)</string>
+    <string name="saved">Guardado</string>
+    <string name="not_saved">No se pudo guardar el archivo</string>
+    <string name="clear">Borrar la lista</string>
+    <string name="clear_question">¿Borrar toda la lista de cortes? No se puede deshacer.</string>
+    <string name="no_app">Ninguna app de este móvil puede abrirlo</string>
+
+    <string name="safety">Un móvil que está siempre cargando debe estar sobre una superficie dura, a la vista y con su cargador original. Si tiene la batería hinchada, no lo uses. Esta app no sustituye a una alarma homologada cuando la salud o la seguridad dependen de la luz.</string>
+
+    <string name="channel_watch">Vigilancia de la luz</string>
+    <string name="channel_alert">Cortes de luz</string>
+</resources>

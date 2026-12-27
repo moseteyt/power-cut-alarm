@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Power Cut Alarm</string>
+
+    <string name="status_off">Not watching</string>
+    <string name="status_waiting">Plug the charger in</string>
+    <string name="status_mains">There is power</string>
+    <string name="status_pending">The charger went dead</string>
+    <string name="status_unplugged">Probably just unplugged</string>
+    <string name="status_outage">Power cut</string>
+    <string name="status_returning">Power is coming back</string>
+
+    <string name="detail_off">Leave this phone plugged in where you want to watch the supply, then press Start.</string>
+    <string name="detail_waiting">The watch begins by itself as soon as the phone is charging.</string>
+    <string name="detail_mains">You will be alerted if it goes. Leave the phone plugged in; the screen can be off.</string>
+    <string name="detail_unplugged">Wi-Fi is still on. If it drops too, the alarm will sound.</string>
+    <string name="detail_returning">Waiting half a minute to be sure that it stays.</string>
+    <string name="detail_outage">Since %1$s. Without power for %2$s.</string>
+
+    <string name="start">Start watching</string>
+    <string name="stop">Stop watching</string>
+    <string name="stop_sound">Stop the sound</string>
+    <string name="stop_during_outage">The power is still out. If you stop now, nobody will be told when it comes back.</string>
+
+    <string name="food_title">Food in the fridge</string>
+    <string name="food_fridge">Closed fridge: %1$s</string>
+    <string name="food_half">Closed freezer, half full: %1$s</string>
+    <string name="food_full">Closed freezer, full: %1$s</string>
+    <string name="food_until">safe until %1$s</string>
+    <string name="food_passed">limit passed at %1$s</string>
+    <string name="food_note">Only if the doors stay shut: 4, 24 and 48 hours, according to food safety agencies. Do not trust looks or smell.</string>
+    <string name="food_source">Read the official advice</string>
+    <string name="food_url">https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods</string>
+
+    <string name="checks_title">Fix this first</string>
+    <string name="check_notifications">Notifications are off, so you would not see the alert.</string>
+    <string name="check_battery">Battery saving may stop the watch after a while. Allow the app to run in the background.</string>
+    <string name="check_texts">You entered phone numbers, but the app is not allowed to send texts.</string>
+    <string name="fix">Fix it</string>
+
+    <string name="alert_title">The alarm</string>
+    <string name="delay">Alert me after</string>
+    <string-array name="delay_names">
+        <item>At once</item>
+        <item>30 seconds without power</item>
+        <item>1 minute without power</item>
+        <item>2 minutes without power</item>
+        <item>5 minutes without power</item>
+        <item>10 minutes without power</item>
+    </string-array>
+    <string name="sound">Sound</string>
+    <string-array name="sound_names">
+        <item>Siren at full volume</item>
+        <item>Siren at the volume of the phone\'s alarms</item>
+        <item>No sound, only vibrate</item>
+    </string-array>
+    <string name="wifi">Alert only if Wi-Fi drops too</string>
+    <string name="wifi_help">Avoids false alarms when somebody unplugs the phone. Leave it off if your router has its own battery. Without Wi-Fi, the alarm sounds anyway.</string>
+    <string name="test">Try it now</string>
+    <string name="test_title">This is a test</string>
+    <string name="test_text">In a real power cut the alert will look like this.</string>
+
+    <string name="texts_title">Text messages</string>
+    <string name="texts_help">Optional. The phone needs a SIM card, and your operator may charge for each text.</string>
+    <string name="numbers">Who to text</string>
+    <string name="numbers_hint">One phone number per line</string>
+    <string name="numbers_help">Up to 5 numbers. Emergency and short numbers are not accepted.</string>
+    <string name="numbers_rejected">These will not be used: %1$s</string>
+    <string name="no_telephony">This device cannot send texts, so it can only sound the alarm.</string>
+    <string name="place">Name of this place</string>
+    <string name="place_hint">Home, shop, allotment…</string>
+    <string name="place_default">home</string>
+    <string name="tell_back">Text again when power returns</string>
+    <string name="texts_blocked_title">Texts are blocked</string>
+    <string name="texts_blocked">Android blocks texts from apps installed outside a store until you allow it. Open the settings of this app, tap the three dots at the top, choose “Allow restricted settings”, and then allow SMS under Permissions.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="not_now">Not now</string>
+    <string name="text_sending">Sending the text…</string>
+    <string name="text_sent">Last text sent at %1$s.</string>
+    <string name="text_failed">The last text could not be sent (%1$s). Check the signal, the credit and the number.</string>
+    <string name="text_not_allowed">No text was sent (%1$s): the app is not allowed to.</string>
+    <string name="text_capped">No more texts for now: %1$d alerts were already sent in 24 hours.</string>
+
+    <!-- Text messages. Up to 160 plain characters cost a single text. -->
+    <string name="sms_cut">Power cut (%1$s) since %2$s. Phone battery: %3$s%%.</string>
+    <string name="sms_wifi_on">Wi-Fi is still on, so it may only be unplugged.</string>
+    <string name="sms_back">Power is back (%1$s). It was off for %2$s.</string>
+    <string name="sms_back_unsure">Power is back (%1$s). It was off for %2$s at most: the phone was off too.</string>
+    <string name="sms_low">Still no power (%1$s) after %2$s, and this phone is down to %3$s%%. It may not be able to tell you when it returns.</string>
+    <string name="sms_test">Test from Power Cut Alarm (%1$s). If you can read this, texts work.</string>
+
+    <string name="since">Since %1$s</string>
+    <string name="it_lasted">It was off for %1$s.</string>
+    <string name="power_is_back">Power is back</string>
+    <string name="check_fridge">That is more than 4 hours: check the fridge.</string>
+
+    <string name="history_title">Power cuts so far</string>
+    <string name="history_empty">None yet. Each one will be written down here with its date and length.</string>
+    <string name="at_most">up to %1$s</string>
+    <string name="wifi_lost">Wi-Fi dropped too</string>
+    <string name="wifi_stayed">Wi-Fi stayed on</string>
+    <string name="wifi_unknown">no Wi-Fi to compare with</string>
+    <string name="battery_range">battery %1$d%% → %2$d%%</string>
+    <string name="no_alert">no alert was given</string>
+    <string name="save_csv">Save as a spreadsheet (CSV)</string>
+    <string name="csv_name" translatable="false">power-cuts.csv</string>
+    <string name="saved">Saved</string>
+    <string name="not_saved">The file could not be saved</string>
+    <string name="clear">Delete the list</string>
+    <string name="clear_question">Delete the whole list of power cuts? This cannot be undone.</string>
+    <string name="no_app">No app on this phone can open that</string>
+
+    <string name="safety">A phone that is always charging should lie on a hard surface, in sight and with its original charger. If its battery is swollen, do not use it. This app is no substitute for a certified alarm where health or safety depends on the power.</string>
+
+    <string name="channel_watch">Watching the power</string>
+    <string name="channel_alert">Power cuts</string>
+    <string name="service_purpose" translatable="false">Watches the charger continuously, at the request of the user, to sound an alarm and send a text message when mains power fails.</string>
+</resources>
