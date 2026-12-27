@@ -4,6 +4,10 @@ An Android app that turns an old phone into a mains power alarm: leave it plugge
 
 **English** · [Español](README.es.md)
 
+| While there is power | During a power cut |
+|---|---|
+| <img src="docs/mains.png" width="280" alt="Main screen: there is power, with the button to stop watching and the alarm settings"> | <img src="docs/outage.png" width="280" alt="Power cut since 7:36 AM, with a button to stop the sound and until when the food is safe"> |
+
 ## Why
 
 People ask for this to look after a freezer, a shop, a pump, a server or a relative's home. In the F-Droid forum's long thread of missing free apps, one user [asked for exactly this](https://forum.f-droid.org/t/what-types-of-apps-are-you-missing-from-the-foss-ecosystem/183/705) in 2024: *“an app that reports the power loss while charging and maybe the concurrent loss of the local wifi”*, so that a real cut can be told from somebody unplugging the phone.

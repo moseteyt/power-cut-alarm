@@ -4,6 +4,10 @@ Una app Android que convierte un móvil viejo en una alarma de corte de luz: lo 
 
 [English](README.md) · **Español**
 
+| Mientras hay luz | Durante un corte |
+|---|---|
+| <img src="docs/mains-es.png" width="280" alt="Pantalla principal: hay luz, con el botón para dejar de vigilar y los ajustes de la alarma"> | <img src="docs/outage-es.png" width="280" alt="Corte de luz desde las 7:37, con un botón para parar el sonido y hasta cuándo aguanta la comida"> |
+
 ## Por qué
 
 Hay gente que lo pide para vigilar un congelador, una tienda, una bomba de agua, un servidor o la casa de un familiar. En el hilo del foro de F-Droid sobre apps libres que faltan, alguien [pidió justo esto](https://forum.f-droid.org/t/what-types-of-apps-are-you-missing-from-the-foss-ecosystem/183/705) en 2024: una app que avise de la pérdida de corriente mientras carga «y quizá de la pérdida a la vez del wifi», para distinguir un corte de verdad de alguien que ha desenchufado el móvil.
